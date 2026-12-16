@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| QuantizationAwareTraining | M01 perception.detection | supervised (fine-tune) | adapted | pass | 0.676 mean over 2 seeds (range 0.672 - 0.680) |
+| QuantizationAwareTraining | M01 perception.detection | supervised (fine-tune) | adapted | pass | 0.673 mean over 3 seeds (range 0.668 - 0.680) |
 
 ## Method
 
@@ -22,6 +22,7 @@ Paper: Krishnamoorthi, Quantizing deep convolutional networks for efficient infe
 |---|---|---|---|---|---|---|---|
 | qat_int8 | 777 | pass | mAP50_FL36_36cls | 0.680 | 0.747 -> 0.652 | 0.34 | map50_fp32=0.578, map50_int8_start=0.575, sec_per_epoch=120.700, peak_vram_gb=1.080 |
 | qat_int8_s778 | 778 | pass | mAP50_FL36_36cls | 0.672 | 0.735 -> 0.641 | 0.33 | map50_fp32=0.607, map50_int8_start=0.601, sec_per_epoch=117.200, peak_vram_gb=1.080 |
+| qat_int8_s779 | 779 | pass | mAP50_FL36_36cls | 0.668 | 0.769 -> 0.663 | 0.35 | map50_fp32=0.587, map50_int8_start=0.586, sec_per_epoch=124.500, peak_vram_gb=1.080 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -34,7 +35,7 @@ S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x 
 ## Reproduce
 
 ```bash
-git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948   # FL36 generator + detector code
 export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
 cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
 python det_train.py --method qat --name qat_int8 --epochs 10 --lr 1e-05 --init $P2_ROOT/results/base_fp32/model.pth
