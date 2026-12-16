@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "qat_int8_qat_state.pth",
+      "run": "qat_int8",
+      "sha256": "6a846d54f1a98d4a7e75a500c11a9f9ac6b9f9e200b1d7b2570381d578570094",
+      "bytes": 57867064
+    }
+  ]
+}
