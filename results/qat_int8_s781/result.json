@@ -1,0 +1,52 @@
+{
+  "model": "qat_int8_s781",
+  "group": "OPT",
+  "stage": "S-train",
+  "metric": "mAP50_FL36_36cls",
+  "value": 0.7308069373831859,
+  "baseline": 0.0,
+  "criteria": {
+    "loss_drop": 1.05,
+    "metric_min": 0.3198
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-19 05:26:49",
+  "extra": {
+    "method": "qat",
+    "args": {
+      "method": "qat",
+      "name": "qat_int8_s781",
+      "epochs": 10,
+      "lr": 1e-05,
+      "img": 608,
+      "bs": 2,
+      "accum": 4,
+      "eval_bs": 4,
+      "workers": 4,
+      "init": "~/Phase2/results/base_fp32_s781/model.pth",
+      "pbn_images": 1600,
+      "calib_images": 256,
+      "prune_ratio": 0.3,
+      "rank": 8,
+      "alpha": 16,
+      "ewc_lambda": 0.01,
+      "ewc_images": 256,
+      "lwf_lambda": 1.0,
+      "kd_lambda": 1.0,
+      "buffer": 256,
+      "sizes": "416,512,608"
+    },
+    "train_min": 20.6,
+    "sec_per_epoch": 123.4,
+    "map50_fp32": 0.6395466590060535,
+    "map50_int8_start": 0.6342332528143168,
+    "peak_vram_gb": 1.08,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 0.7063184953585733,
+  "last10_loss": 0.6121330894748098,
+  "steps": 20480,
+  "gpu_h": 0.35,
+  "end": "2026-12-19 05:47:50"
+}

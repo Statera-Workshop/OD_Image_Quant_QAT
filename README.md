@@ -2,13 +2,13 @@
 
 **Phase 2 item `QuantizationAwareTraining` - S-verification (works + converges on simple data) on FashionLetters36**
 
-Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled FL36 data; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
+Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled data named above; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
 
 ## Status
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| QuantizationAwareTraining | M01 perception.detection | supervised (fine-tune) | adapted | pass | 0.673 mean over 4 seeds (range 0.668 - 0.680) |
+| QuantizationAwareTraining | M01 perception.detection | supervised (fine-tune) | adapted | pass | 0.683 mean over 6 seeds (range 0.668 - 0.731) |
 
 ## Method
 
@@ -24,6 +24,8 @@ Paper: Krishnamoorthi, Quantizing deep convolutional networks for efficient infe
 | qat_int8_s778 | 778 | pass | mAP50_FL36_36cls | 0.672 | 0.735 -> 0.641 | 0.33 | map50_fp32=0.607, map50_int8_start=0.601, sec_per_epoch=117.200, peak_vram_gb=1.080 |
 | qat_int8_s779 | 779 | pass | mAP50_FL36_36cls | 0.668 | 0.769 -> 0.663 | 0.35 | map50_fp32=0.587, map50_int8_start=0.586, sec_per_epoch=124.500, peak_vram_gb=1.080 |
 | qat_int8_s780 | 780 | pass | mAP50_FL36_36cls | 0.672 | 0.756 -> 0.662 | 0.36 | map50_fp32=0.591, map50_int8_start=0.588, sec_per_epoch=126.700, peak_vram_gb=1.080 |
+| qat_int8_s781 | 781 | pass | mAP50_FL36_36cls | 0.731 | 0.706 -> 0.612 | 0.35 | map50_fp32=0.640, map50_int8_start=0.634, sec_per_epoch=123.400, peak_vram_gb=1.080 |
+| qat_int8_s782 | 782 | pass | mAP50_FL36_36cls | 0.673 | 0.773 -> 0.672 | 0.35 | map50_fp32=0.568, map50_int8_start=0.568, sec_per_epoch=122.700, peak_vram_gb=1.080 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -47,5 +49,5 @@ Environment of the results: RTX 4070 Laptop 8 GB, Ubuntu, PyTorch 2.5.1 + CUDA 1
 ## Limitations
 
 - S level: one seed per row, no hyper-parameter search, short schedules (CenterNet 30 epochs; official 140).
-- FL36 is synthetic and controlled; nothing here is a robot, Jetson or driving-stack result.
+- The data are small and controlled; nothing here is a robot, Jetson or driving-stack result.
 - Quantisation is simulated (fake-quant); it measures accuracy, not INT8 speed.
