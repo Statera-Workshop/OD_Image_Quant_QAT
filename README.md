@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| QuantizationAwareTraining | M01 perception.detection | supervised (fine-tune) | adapted | pass | 0.683 mean over 6 seeds (range 0.668 - 0.731) |
+| QuantizationAwareTraining | M01 perception.detection | supervised (fine-tune) | adapted | pass | 0.690 mean over 8 seeds (range 0.668 - 0.731) |
 
 ## Method
 
@@ -26,6 +26,8 @@ Paper: Krishnamoorthi, Quantizing deep convolutional networks for efficient infe
 | qat_int8_s780 | 780 | pass | mAP50_FL36_36cls | 0.672 | 0.756 -> 0.662 | 0.36 | map50_fp32=0.591, map50_int8_start=0.588, sec_per_epoch=126.700, peak_vram_gb=1.080 |
 | qat_int8_s781 | 781 | pass | mAP50_FL36_36cls | 0.731 | 0.706 -> 0.612 | 0.35 | map50_fp32=0.640, map50_int8_start=0.634, sec_per_epoch=123.400, peak_vram_gb=1.080 |
 | qat_int8_s782 | 782 | pass | mAP50_FL36_36cls | 0.673 | 0.773 -> 0.672 | 0.35 | map50_fp32=0.568, map50_int8_start=0.568, sec_per_epoch=122.700, peak_vram_gb=1.080 |
+| qat_int8_s783 | 783 | pass | mAP50_FL36_36cls | 0.709 | 0.724 -> 0.629 | 0.35 | map50_fp32=0.601, map50_int8_start=0.600, sec_per_epoch=123.700, peak_vram_gb=1.080 |
+| qat_int8_s784 | 784 | pass | mAP50_FL36_36cls | 0.714 | 0.724 -> 0.634 | 0.35 | map50_fp32=0.605, map50_int8_start=0.603, sec_per_epoch=124.800, peak_vram_gb=1.080 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
